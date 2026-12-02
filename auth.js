@@ -17,6 +17,10 @@ const Auth = (() => {
     logout() {
       sessionStorage.removeItem(KEY);
     },
+    // Demo stub: a real backend should generate a single-use, expiring token and email it.
+    requestPasswordReset(identifier) {
+      return Promise.resolve();
+    },
     currentUser() {
       return sessionStorage.getItem(KEY);
     },
