@@ -1,35 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard</title>
-  <link rel="stylesheet" href="styles.css" />
-  <script src="auth.js"></script>
-  <script>
-    if (!Auth.currentUser()) window.location.replace("index.html");
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
-  <header class="topbar">
-    <span class="brand">Dashboard</span>
-    <div>
-      <span id="welcome"></span>
-      <button id="logout-btn" class="secondary">Log out</button>
-    </div>
+  <header>
+    <h1>Welcome to the Dashboard</h1>
+    <button id="logout">Logout</button>
   </header>
-  <main class="grid">
-    <section class="stat"><h2>Users</h2><p>1,284</p></section>
-    <section class="stat"><h2>Revenue</h2><p>$12,430</p></section>
-    <section class="stat"><h2>Orders</h2><p>342</p></section>
-    <section class="stat"><h2>Tickets</h2><p>17</p></section>
+  <main>
+    <div class="card"><span>Users</span><strong>1,284</strong></div>
+    <div class="card"><span>Sales</span><strong>$12,430</strong></div>
+    <div class="card"><span>Orders</span><strong>342</strong></div>
   </main>
-  <script>
-    document.getElementById("welcome").textContent = "Hi, " + Auth.currentUser();
-    document.getElementById("logout-btn").addEventListener("click", () => {
-      Auth.logout();
-      window.location.replace("index.html");
-    });
-  </script>
+
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
 </body>
 </html>
